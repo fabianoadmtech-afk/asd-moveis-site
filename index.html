@@ -29,8 +29,12 @@
   <meta property="og:title" content="ASD Móveis e Serviços | Montagem de Móveis no Rio de Janeiro">
   <meta property="og:description" content="Atendimento, Segurança e Dedicação. Envie a foto do móvel + seu bairro e peça seu orçamento pelo WhatsApp.">
   <meta property="og:url" content="https://asdservicos.com/">
-  <meta property="og:image" content="https://asdservicos.com/imagem-02.jpg">
+  <meta property="og:image" content="https://asdservicos.com/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ASD Móveis e Serviços — Montagem de Móveis, WhatsApp (21) 99228-4750">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://asdservicos.com/og-image.jpg">
   <link rel="icon" href="imagem-01.png" type="image/png">
   <link rel="preload" as="image" href="imagem-02.jpg" fetchpriority="high">
   <script type="application/ld+json">
@@ -62,9 +66,11 @@
       --shadow:0 18px 50px rgba(0,0,0,.45);
     }
     *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.55}
-    img{max-width:100%}
+    html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+    body{margin:0;overflow-x:hidden;-webkit-tap-highlight-color:transparent;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.55}
+    img{max-width:100%;height:auto}
+    a,button,summary,input,select,textarea{touch-action:manipulation}
+    section[id]{scroll-margin-top:92px}
     a{color:inherit}
     :focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
     .skip{position:absolute;left:-9999px;top:0;background:var(--gold);color:#000;padding:12px 18px;font-weight:800;z-index:100}
@@ -77,12 +83,12 @@
     .brand img{width:60px;height:60px;object-fit:contain;border-radius:50%}
     .brand small{display:block;color:var(--gold);font-weight:700;font-size:12px}
     .links{display:flex;gap:24px;margin-left:auto;font-weight:700;font-size:15px}
-    .links a{text-decoration:none;color:var(--muted)}
+    .links a{text-decoration:none;color:var(--muted);display:inline-flex;align-items:center;min-height:44px}
     .links a:hover{color:var(--gold-2)}
-    .wa{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:linear-gradient(180deg,#17d154,var(--green-dark));color:#fff;text-decoration:none;font-weight:900;border-radius:999px;padding:15px 24px;border:0;cursor:pointer;font-size:16px;box-shadow:0 10px 28px rgba(15,191,74,.28);text-align:center}
+    .wa{display:inline-flex;min-height:52px;align-items:center;justify-content:center;gap:9px;background:linear-gradient(180deg,#17d154,var(--green-dark));color:#fff;text-decoration:none;font-weight:900;border-radius:999px;padding:15px 24px;border:0;cursor:pointer;font-size:16px;box-shadow:0 10px 28px rgba(15,191,74,.28);text-align:center}
     .wa:hover{filter:brightness(1.07)}
     .wa small{display:block;font-size:13px;font-weight:800}
-    nav .wa{padding:11px 18px;font-size:14px;white-space:nowrap}
+    nav .wa{padding:11px 18px;font-size:14px;white-space:nowrap;min-height:48px}
     .hero{border-bottom:2px solid #c99b20;background:radial-gradient(circle at 78% 32%,#33260d 0,#0a0a0a 42%,#050505 74%)}
     .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:38px;align-items:center;padding:52px 0 58px}
     .eyebrow{color:var(--gold);font-weight:900;letter-spacing:.14em;font-size:13px;text-transform:uppercase}
@@ -90,10 +96,10 @@
     .lead{font-size:20px;color:var(--muted);margin:0 0 8px}
     .slogan{font-size:17px;color:var(--gold-2);font-weight:800;margin:0 0 26px}
     .hero-ctas{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
-    .ghost{display:inline-flex;padding:14px 22px;border:1px solid #8a6d1f;border-radius:999px;text-decoration:none;font-weight:800;color:var(--gold-2)}
+    .ghost{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:14px 22px;border:1px solid #8a6d1f;border-radius:999px;text-decoration:none;font-weight:800;color:var(--gold-2)}
     .hero-note{color:var(--muted);font-size:14px;margin-top:16px}
     .hero-photo{border:1px solid #80631c;border-radius:24px;overflow:hidden;box-shadow:var(--shadow)}
-    .hero-photo img{display:block;width:100%;height:min(560px,72vh);object-fit:cover}
+    .hero-photo img{display:block;width:100%;height:min(560px,72vh);object-fit:cover;background:#1a1a1a}
     .trust{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:24px 0}
     .trust div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;text-align:center;font-weight:850}
     section{padding:58px 0;border-bottom:1px solid var(--line)}
@@ -111,9 +117,10 @@
     .quote{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:start;background:radial-gradient(circle at 12% 10%,#2b210d,#0b0b0b 55%);border:1px solid var(--line);border-radius:26px;padding:34px}
     form{display:grid;gap:14px}
     label{font-weight:800;display:grid;gap:7px}
-    input,select,textarea{width:100%;background:#0d0d0d;color:#fff;border:1px solid #55451c;border-radius:13px;padding:14px 15px;font:inherit}
+    input,select,textarea{width:100%;min-height:56px;background:#0d0d0d;color:#fff;border:1px solid #55451c;border-radius:13px;padding:15px 16px;font:inherit;font-size:16px}
+    select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--gold) 50%),linear-gradient(135deg,var(--gold) 50%,transparent 50%);background-position:calc(100% - 22px) 50%,calc(100% - 15px) 50%;background-size:7px 7px;background-repeat:no-repeat;padding-right:44px}
     textarea{min-height:96px;resize:vertical}
-    .hint{color:var(--muted);font-size:14px;margin:0}
+    .hint{color:var(--muted);font-size:15px;margin:0;line-height:1.5}
     .photo-box{border:1px dashed #8a6d1f;border-radius:16px;padding:16px;display:grid;gap:12px;background:rgba(231,185,40,.05)}
     .photo-title{font-weight:900;font-size:17px}
     .photo-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -129,7 +136,7 @@
     @media(max-width:640px){.photo-actions{grid-template-columns:1fr}.photo-btn{min-height:64px;font-size:17px}}
     .works{grid-template-columns:repeat(4,1fr)}
     .work{background:#111;border:1px solid #454545;border-radius:16px;overflow:hidden;margin:0}
-    .work img{width:100%;height:250px;object-fit:cover;display:block}
+    .work img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:#1a1a1a}
     .work figcaption{padding:13px 15px}
     .work b,.work small{display:block}
     .work small{color:var(--muted);margin-top:4px}
@@ -137,16 +144,24 @@
     .area h3{color:var(--gold);letter-spacing:.08em}
     .area ul{list-style:none;padding:0;margin:0;color:var(--muted);display:grid;gap:5px}
     .faq{display:grid;gap:12px;max-width:860px}
-    details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
-    summary{cursor:pointer;font-weight:900;font-size:17px}
-    details p{color:var(--muted);margin:10px 0 0}
+    details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 20px}
+    summary{cursor:pointer;font-weight:900;font-size:17px;min-height:52px;display:flex;align-items:center;padding:8px 0}
+    details p{color:var(--muted);margin:0 0 16px}
     .final{text-align:center;padding:64px 0}
     .final p{color:var(--muted);font-size:18px}
     footer{padding:34px 0 96px;color:var(--muted)}
     .foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
     footer a{color:var(--gold-2)}
-    .floating{position:fixed;right:18px;bottom:18px;z-index:50;box-shadow:0 12px 32px rgba(0,0,0,.55)}
+    .floating{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:50;box-shadow:0 12px 32px rgba(0,0,0,.55);transition:transform .25s ease,opacity .25s ease}
+    .floating.oculto{transform:translateY(140%);opacity:0;pointer-events:none}
+    .mobile-menu{display:none}
     @media(max-width:1000px){
+      .mobile-menu{display:block;position:relative;margin-left:4px}
+      .mobile-menu summary{min-height:48px;min-width:48px;justify-content:center;border:1px solid #8a6d1f;border-radius:12px;padding:8px 14px;color:var(--gold-2);list-style:none}
+      .mobile-menu summary::-webkit-details-marker{display:none}
+      .mobile-menu nav{position:absolute;right:0;top:calc(100% + 10px);min-height:0;display:grid;gap:2px;background:#0d0d0d;border:1px solid var(--line);border-radius:16px;padding:10px;box-shadow:var(--shadow);min-width:210px;z-index:60}
+      .mobile-menu nav a{display:flex;align-items:center;min-height:48px;padding:8px 14px;border-radius:10px;text-decoration:none;font-weight:800;color:var(--muted)}
+      .mobile-menu nav a:active{background:#1c1607;color:var(--gold-2)}
       .links{display:none}
       nav .wa{margin-left:auto}
       .hero-grid{grid-template-columns:1fr;padding-top:38px}
@@ -157,23 +172,43 @@
       .quote{grid-template-columns:1fr}
     }
     @media(max-width:640px){
-      .wrap{padding:0 17px}
-      nav{min-height:72px;gap:12px}
-      .brand img{width:54px;height:54px}
-      .brand span{font-size:15px}
-      nav .wa{font-size:13px;padding:11px 14px}
+      .wrap{padding:0 16px}
+      nav{min-height:64px;gap:10px}
+      .brand img{width:46px;height:46px}
+      .brand span{font-size:14px;line-height:1.25}
+      .brand small{font-size:11px}
+      nav .wa{font-size:14px;padding:11px 15px;margin-left:auto}
       nav .wa small{display:none}
-      h1{font-size:42px}
-      .lead{font-size:18px}
-      .hero-ctas .wa,.hero-ctas .ghost{width:100%}
-      .hero-photo img{height:380px}
-      .trust{grid-template-columns:repeat(2,1fr)}
+      section{padding:40px 0}
+      section[id]{scroll-margin-top:76px}
+      h1{font-size:34px;line-height:1.04;margin:10px 0 12px}
+      h2{font-size:27px}
+      .sub{font-size:16px;margin-bottom:22px}
+      .eyebrow{font-size:12px}
+      .lead{font-size:17px}
+      .slogan{font-size:16px;margin-bottom:18px}
+      .hero-grid{gap:20px;padding:26px 0 30px}
+      .hero-ctas{gap:10px}
+      .hero-ctas .wa,.hero-ctas .ghost{width:100%;min-height:58px;font-size:17px}
+      .hero-note{font-size:15px;margin-top:12px}
+      .hero-photo{border-radius:18px}
+      .hero-photo img{height:230px}
+      .trust{grid-template-columns:repeat(2,1fr);gap:10px;padding:16px 0 20px}
+      .trust div{padding:12px 8px;font-size:14px}
       .services,.steps,.areas{grid-template-columns:1fr}
-      .works{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
-      .work{min-width:78%;scroll-snap-align:start}
-      .quote{padding:24px 19px}
-      .floating{left:14px;right:14px;bottom:14px}
-      footer{padding-bottom:110px}
+      .card{padding:20px}
+      .works{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 12px;-webkit-overflow-scrolling:touch;scroll-padding-left:2px}
+      .work{min-width:72%;scroll-snap-align:start}
+      .quote{padding:22px 16px;gap:20px;border-radius:20px}
+      form{gap:16px}
+      label{font-size:16px}
+      textarea{min-height:84px}
+      form .wa[type=submit]{width:100%;min-height:62px;font-size:18px}
+      .photo-box{padding:14px}
+      .floating{left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));min-height:58px;font-size:17px}
+      footer{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
+      .final{padding:44px 0}
+      .final .wa{width:100%;min-height:60px}
     }
     @media(prefers-reduced-motion:reduce){
       html{scroll-behavior:auto}
@@ -198,6 +233,18 @@
           <a href="#contato">Contato</a>
         </div>
         <a class="wa" href="https://wa.me/5521992284750?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20ASD.%20Quero%20um%20or%C3%A7amento.%20Vou%20enviar%20a%20foto%20do%20m%C3%B3vel%20e%20meu%20bairro." onclick="return gtag_report_conversion(this.href);" aria-label="Falar no WhatsApp, telefone 21 99228-4750">WhatsApp<small>(21) 99228-4750</small></a>
+        <details class="mobile-menu">
+          <summary aria-label="Abrir menu">☰ Menu</summary>
+          <nav aria-label="Menu do celular">
+            <a href="#orcamento">📷 Orçamento com foto</a>
+            <a href="#servicos">Serviços</a>
+            <a href="#como-funciona">Como funciona</a>
+            <a href="#trabalhos">Trabalhos</a>
+            <a href="#cobertura">Cobertura</a>
+            <a href="#duvidas">Dúvidas</a>
+            <a href="#contato">Contato</a>
+          </nav>
+        </details>
       </nav>
     </div>
   </header>
@@ -217,7 +264,7 @@
           <p class="hero-note">Envie a foto do móvel + seu bairro. Valor fechado antes de começar.</p>
         </div>
         <figure class="hero-photo">
-          <img src="imagem-02.jpg" alt="Guarda-roupa montado pela ASD Móveis e Serviços" fetchpriority="high">
+          <img src="imagem-02.jpg" alt="Guarda-roupa montado pela ASD Móveis e Serviços" fetchpriority="high" decoding="async">
         </figure>
       </div>
       <div class="wrap trust" aria-label="Diferenciais do atendimento">
@@ -238,10 +285,10 @@
           </div>
           <form id="quote-form">
             <label>Seu nome (opcional)
-              <input name="nome" type="text" autocomplete="name" placeholder="Como posso te chamar?">
+              <input name="nome" type="text" autocomplete="name" autocapitalize="words" enterkeyhint="next" placeholder="Como posso te chamar?">
             </label>
             <label>Serviço
-              <select name="servico">
+              <select name="servico" aria-label="Tipo de serviço">
                 <option>Montagem de móvel</option>
                 <option>Desmontagem de móvel</option>
                 <option>Instalação de painel</option>
@@ -250,10 +297,10 @@
               </select>
             </label>
             <label>Seu bairro *
-              <input name="bairro" type="text" autocomplete="address-level3" placeholder="Ex.: Campo Grande, Duque de Caxias..." required>
+              <input name="bairro" type="text" autocomplete="address-level3" autocapitalize="words" enterkeyhint="next" placeholder="Ex.: Campo Grande, Duque de Caxias..." required>
             </label>
             <label>Qual é o móvel? (opcional)
-              <textarea name="detalhes" placeholder="Ex.: guarda-roupa de 6 portas, armário de cozinha..."></textarea>
+              <textarea name="detalhes" autocapitalize="sentences" enterkeyhint="done" placeholder="Ex.: guarda-roupa de 6 portas, armário de cozinha..."></textarea>
             </label>
             <div class="photo-box">
               <span class="photo-title" id="foto-titulo">Foto do móvel</span>
@@ -308,26 +355,26 @@
         <h2 id="titulo-trabalhos">Trabalhos <span class="gold">realizados</span></h2>
         <p class="sub">Alguns dos nossos serviços de montagem.</p>
         <div class="grid works">
-          <figure class="work"><img src="imagem-03.jpg" alt="Guarda-roupa 3 portas montado" loading="lazy"><figcaption><b>Guarda-roupa 3 portas</b><small>📍 Campo Grande - RJ</small></figcaption></figure>
-          <figure class="work"><img src="imagem-04.jpg" alt="Guarda-roupa casal montado" loading="lazy"><figcaption><b>Guarda-roupa casal</b><small>📍 Recreio dos Bandeirantes - RJ</small></figcaption></figure>
-          <figure class="work"><img src="imagem-05.jpg" alt="Armário de cozinha montado" loading="lazy"><figcaption><b>Armário de cozinha</b><small>📍 Méier - RJ</small></figcaption></figure>
-          <figure class="work"><img src="imagem-06.jpg" alt="Cozinha modulada montada" loading="lazy"><figcaption><b>Cozinha modulada</b><small>📍 Barra da Tijuca - RJ</small></figcaption></figure>
-          <figure class="work"><img src="imagem-07.jpg" alt="Quarto juvenil montado" loading="lazy"><figcaption><b>Quarto juvenil</b><small>📍 Realengo - RJ</small></figcaption></figure>
-          <figure class="work"><img src="imagem-08.jpg" alt="Armário de cozinha montado em Duque de Caxias" loading="lazy"><figcaption><b>Armário de cozinha</b><small>📍 Duque de Caxias - RJ</small></figcaption></figure>
-          <figure class="work"><img src="imagem-09.jpg" alt="Cozinha moderna montada" loading="lazy"><figcaption><b>Cozinha moderna</b><small>📍 Piedade - RJ</small></figcaption></figure>
-          <figure class="work"><img src="imagem-10.jpg" alt="Guarda-roupa montado, interior com prateleiras e gavetas" loading="lazy" width="900" height="1200"><figcaption><b>Guarda-roupa com prateleiras e gavetas</b></figcaption></figure>
-          <figure class="work"><img src="imagem-11.jpg" alt="Guarda-roupa de 6 portas montado" loading="lazy" width="900" height="1200"><figcaption><b>Guarda-roupa 6 portas</b></figcaption></figure>
-          <figure class="work"><img src="imagem-12.jpg" alt="Guarda-roupa escuro montado" loading="lazy" width="900" height="1200"><figcaption><b>Guarda-roupa escuro</b></figcaption></figure>
-          <figure class="work"><img src="imagem-13.jpg" alt="Armário de cozinha montado" loading="lazy" width="900" height="1200"><figcaption><b>Armário de cozinha</b></figcaption></figure>
-          <figure class="work"><img src="imagem-14.jpg" alt="Cômoda com gavetas e porta montada" loading="lazy" width="900" height="1200"><figcaption><b>Cômoda com gavetas e porta</b></figcaption></figure>
-          <figure class="work"><img src="imagem-15.jpg" alt="Cômoda ampla com gavetas montada" loading="lazy" width="900" height="1200"><figcaption><b>Cômoda ampla com gavetas</b></figcaption></figure>
-          <figure class="work"><img src="imagem-16.jpg" alt="Guarda-roupa branco de 6 portas montado" loading="lazy" width="900" height="1200"><figcaption><b>Guarda-roupa branco 6 portas</b></figcaption></figure>
-          <figure class="work"><img src="imagem-17.jpg" alt="Guarda-roupa com espelhos e gavetas montado" loading="lazy" width="900" height="1200"><figcaption><b>Guarda-roupa com espelhos</b></figcaption></figure>
-          <figure class="work"><img src="imagem-18.jpg" alt="Cômoda de 5 gavetas montada" loading="lazy" width="900" height="1200"><figcaption><b>Cômoda 5 gavetas</b></figcaption></figure>
-          <figure class="work"><img src="imagem-19.jpg" alt="Guarda-roupa com espelho e gavetas montado" loading="lazy" width="900" height="1200"><figcaption><b>Guarda-roupa com espelho e gavetas</b></figcaption></figure>
-          <figure class="work"><img src="imagem-20.jpg" alt="Guarda-roupa branco de 6 portas montado" loading="lazy" width="900" height="1200"><figcaption><b>Guarda-roupa branco 6 portas</b></figcaption></figure>
-          <figure class="work"><img src="imagem-21.jpg" alt="Guarda-roupa branco com detalhes em madeira montado" loading="lazy" width="900" height="1200"><figcaption><b>Guarda-roupa branco com detalhes em madeira</b></figcaption></figure>
-          <figure class="work"><img src="imagem-22.jpg" alt="Armário de cozinha branco montado" loading="lazy" width="900" height="1200"><figcaption><b>Armário de cozinha branco</b></figcaption></figure>
+          <figure class="work"><img src="imagem-03.jpg" alt="Guarda-roupa 3 portas montado" loading="lazy" decoding="async"><figcaption><b>Guarda-roupa 3 portas</b><small>📍 Campo Grande - RJ</small></figcaption></figure>
+          <figure class="work"><img src="imagem-04.jpg" alt="Guarda-roupa casal montado" loading="lazy" decoding="async"><figcaption><b>Guarda-roupa casal</b><small>📍 Recreio dos Bandeirantes - RJ</small></figcaption></figure>
+          <figure class="work"><img src="imagem-05.jpg" alt="Armário de cozinha montado" loading="lazy" decoding="async"><figcaption><b>Armário de cozinha</b><small>📍 Méier - RJ</small></figcaption></figure>
+          <figure class="work"><img src="imagem-06.jpg" alt="Cozinha modulada montada" loading="lazy" decoding="async"><figcaption><b>Cozinha modulada</b><small>📍 Barra da Tijuca - RJ</small></figcaption></figure>
+          <figure class="work"><img src="imagem-07.jpg" alt="Quarto juvenil montado" loading="lazy" decoding="async"><figcaption><b>Quarto juvenil</b><small>📍 Realengo - RJ</small></figcaption></figure>
+          <figure class="work"><img src="imagem-08.jpg" alt="Armário de cozinha montado em Duque de Caxias" loading="lazy" decoding="async"><figcaption><b>Armário de cozinha</b><small>📍 Duque de Caxias - RJ</small></figcaption></figure>
+          <figure class="work"><img src="imagem-09.jpg" alt="Cozinha moderna montada" loading="lazy" decoding="async"><figcaption><b>Cozinha moderna</b><small>📍 Piedade - RJ</small></figcaption></figure>
+          <figure class="work"><img src="imagem-10.jpg" alt="Guarda-roupa montado, interior com prateleiras e gavetas" loading="lazy" decoding="async" width="900" height="1200"><figcaption><b>Guarda-roupa com prateleiras e gavetas</b></figcaption></figure>
+          <figure class="work"><img src="imagem-11.jpg" alt="Guarda-roupa de 6 portas montado" loading="lazy" decoding="async" width="900" height="1200"><figcaption><b>Guarda-roupa 6 portas</b></figcaption></figure>
+          <figure class="work"><img src="imagem-12.jpg" alt="Guarda-roupa escuro montado" loading="lazy" decoding="async" width="900" height="1200"><figcaption><b>Guarda-roupa escuro</b></figcaption></figure>
+          <figure class="work"><img src="imagem-13.jpg" alt="Armário de cozinha montado" loading="lazy" decoding="async" width="900" height="1200"><figcaption><b>Armário de cozinha</b></figcaption></figure>
+          <figure class="work"><img src="imagem-14.jpg" alt="Cômoda com gavetas e porta montada" loading="lazy" decoding="async" width="900" height="1200"><figcaption><b>Cômoda com gavetas e porta</b></figcaption></figure>
+          <figure class="work"><img src="imagem-15.jpg" alt="Cômoda ampla com gavetas montada" loading="lazy" decoding="async" width="900" height="1200"><figcaption><b>Cômoda ampla com gavetas</b></figcaption></figure>
+          <figure class="work"><img src="imagem-16.jpg" alt="Guarda-roupa branco de 6 portas montado" loading="lazy" decoding="async" width="900" height="1200"><figcaption><b>Guarda-roupa branco 6 portas</b></figcaption></figure>
+          <figure class="work"><img src="imagem-17.jpg" alt="Guarda-roupa com espelhos e gavetas montado" loading="lazy" decoding="async" width="900" height="1200"><figcaption><b>Guarda-roupa com espelhos</b></figcaption></figure>
+          <figure class="work"><img src="imagem-18.jpg" alt="Cômoda de 5 gavetas montada" loading="lazy" decoding="async" width="900" height="1200"><figcaption><b>Cômoda 5 gavetas</b></figcaption></figure>
+          <figure class="work"><img src="imagem-19.jpg" alt="Guarda-roupa com espelho e gavetas montado" loading="lazy" decoding="async" width="900" height="1200"><figcaption><b>Guarda-roupa com espelho e gavetas</b></figcaption></figure>
+          <figure class="work"><img src="imagem-20.jpg" alt="Guarda-roupa branco de 6 portas montado" loading="lazy" decoding="async" width="900" height="1200"><figcaption><b>Guarda-roupa branco 6 portas</b></figcaption></figure>
+          <figure class="work"><img src="imagem-21.jpg" alt="Guarda-roupa branco com detalhes em madeira montado" loading="lazy" decoding="async" width="900" height="1200"><figcaption><b>Guarda-roupa branco com detalhes em madeira</b></figcaption></figure>
+          <figure class="work"><img src="imagem-22.jpg" alt="Armário de cozinha branco montado" loading="lazy" decoding="async" width="900" height="1200"><figcaption><b>Armário de cozinha branco</b></figcaption></figure>
         </div>
       </div>
     </section>
@@ -478,6 +525,25 @@
           abrirWhatsApp(!!fotoSelecionada);
         }
       });
+      var flutuante = document.querySelector('.floating');
+      if (flutuante && 'IntersectionObserver' in window) {
+        var visiveis = 0;
+        var observador = new IntersectionObserver(function (entradas) {
+          entradas.forEach(function (e) { visiveis += e.isIntersecting ? 1 : -1; });
+          if (visiveis < 0) visiveis = 0;
+          flutuante.classList.toggle('oculto', visiveis > 0);
+        }, { threshold: 0.12 });
+        ['orcamento', 'contato'].forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el) observador.observe(el);
+        });
+      }
+      var menuMobile = document.querySelector('.mobile-menu');
+      if (menuMobile) {
+        menuMobile.querySelectorAll('a').forEach(function (a) {
+          a.addEventListener('click', function () { menuMobile.removeAttribute('open'); });
+        });
+      }
     })();
   </script>
 </body>
