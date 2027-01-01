@@ -114,6 +114,19 @@
     input,select,textarea{width:100%;background:#0d0d0d;color:#fff;border:1px solid #55451c;border-radius:13px;padding:14px 15px;font:inherit}
     textarea{min-height:96px;resize:vertical}
     .hint{color:var(--muted);font-size:14px;margin:0}
+    .photo-box{border:1px dashed #8a6d1f;border-radius:16px;padding:16px;display:grid;gap:12px;background:rgba(231,185,40,.05)}
+    .photo-title{font-weight:900;font-size:17px}
+    .photo-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .photo-btn{min-height:60px;border-radius:14px;border:2px solid #e7b928;background:#171204;color:var(--gold-2);font:inherit;font-weight:900;font-size:16px;cursor:pointer;padding:12px}
+    .photo-btn:active{transform:scale(.98)}
+    .photo-btn:focus-visible,.photo-remove:focus-visible{outline:3px solid #fff;outline-offset:2px}
+    .photo-preview{display:none;gap:10px}
+    .photo-preview.on{display:grid}
+    .photo-preview img{width:100%;max-height:320px;object-fit:cover;border-radius:14px;border:1px solid var(--line)}
+    .photo-preview figcaption{color:var(--muted);font-size:14px;word-break:break-all}
+    .photo-remove{min-height:48px;border-radius:12px;border:1px solid #8a6d1f;background:transparent;color:var(--gold-2);font:inherit;font-weight:800;cursor:pointer}
+    .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+    @media(max-width:640px){.photo-actions{grid-template-columns:1fr}.photo-btn{min-height:64px;font-size:17px}}
     .works{grid-template-columns:repeat(4,1fr)}
     .work{background:#111;border:1px solid #454545;border-radius:16px;overflow:hidden;margin:0}
     .work img{width:100%;height:250px;object-fit:cover;display:block}
@@ -244,7 +257,7 @@
         <div class="quote">
           <div>
             <h2 id="titulo-orcamento">Peça seu <span class="gold">orçamento</span></h2>
-            <p class="sub">Preencha rapidinho e a mensagem já abre pronta no WhatsApp. Depois é só anexar a foto do móvel na conversa.</p>
+            <p class="sub">Preencha rapidinho, adicione a foto do móvel — da galeria ou tirando na hora — e envie o pedido pelo WhatsApp.</p>
             <p class="hint">Atendimento de 9h às 18h · Rio de Janeiro e Baixada Fluminense</p>
           </div>
           <form id="quote-form">
@@ -266,8 +279,23 @@
             <label>Qual é o móvel? (opcional)
               <textarea name="detalhes" placeholder="Ex.: guarda-roupa de 6 portas, armário de cozinha..."></textarea>
             </label>
+            <div class="photo-box">
+              <span class="photo-title" id="foto-titulo">Foto do móvel</span>
+              <div class="photo-actions" role="group" aria-labelledby="foto-titulo">
+                <button class="photo-btn" type="button" id="btn-camera">📷 Tirar foto agora</button>
+                <button class="photo-btn" type="button" id="btn-galeria">🖼️ Adicionar foto do móvel</button>
+              </div>
+              <input class="visually-hidden" id="input-camera" type="file" accept="image/*" capture="environment" aria-label="Tirar foto do móvel agora">
+              <input class="visually-hidden" id="input-galeria" type="file" accept="image/*" aria-label="Adicionar foto do móvel da galeria">
+              <figure class="photo-preview" id="foto-preview">
+                <img id="foto-img" alt="Prévia da foto do móvel escolhida">
+                <figcaption id="foto-nome"></figcaption>
+                <button class="photo-remove" type="button" id="btn-remover-foto">Trocar ou remover foto</button>
+              </figure>
+              <p class="hint" id="foto-status" aria-live="polite">A foto ajuda a passar o valor fechado mais rápido.</p>
+            </div>
             <button class="wa" type="submit">Enviar pedido pelo WhatsApp</button>
-            <p class="hint">Ao enviar, o WhatsApp abre com a mensagem pronta. Anexe a foto do móvel na conversa para agilizar o orçamento.</p>
+            <p class="hint">Com foto, o celular abre as opções de envio: escolha o WhatsApp e a conversa da ASD (21) 99228-4750. Sem foto, a mensagem abre pronta no WhatsApp.</p>
           </form>
         </div>
       </div>
@@ -340,28 +368,102 @@
   <a class="wa floating" href="https://wa.me/5521992284750?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20ASD.%20Quero%20um%20or%C3%A7amento.%20Vou%20enviar%20a%20foto%20do%20m%C3%B3vel%20e%20meu%20bairro." onclick="return gtag_report_conversion(this.href);" aria-label="Pedir orçamento pelo WhatsApp">Pedir orçamento no WhatsApp</a>
 
   <script>
-    document.getElementById('quote-form').addEventListener('submit', function (event) {
-      event.preventDefault();
-      var data = new FormData(event.target);
-      var nome = (data.get('nome') || '').toString().trim();
-      var servico = (data.get('servico') || '').toString().trim();
-      var bairro = (data.get('bairro') || '').toString().trim();
-      var detalhes = (data.get('detalhes') || '').toString().trim();
-      var linhas = ['Olá, vim pelo site da ASD e quero um orçamento.'];
-      if (nome) linhas.push('Meu nome é ' + nome + '.');
-      if (servico) linhas.push('Serviço: ' + servico + '.');
-      if (bairro) linhas.push('Meu bairro é ' + bairro + '.');
-      if (detalhes) linhas.push('Móvel: ' + detalhes + '.');
-      linhas.push('Vou enviar a foto do móvel aqui na conversa.');
-      var url = 'https://wa.me/5521992284750?text=' + encodeURIComponent(linhas.join(' '));
-      if (typeof gtag_report_conversion === 'function') {
-        gtag_report_conversion(url);
-        // Fallback caso o callback de conversão não redirecione.
-        setTimeout(function () { window.location = url; }, 900);
-      } else {
-        window.location = url;
+    (function () {
+      var fotoSelecionada = null;
+      var previewUrl = null;
+      var inputCamera = document.getElementById('input-camera');
+      var inputGaleria = document.getElementById('input-galeria');
+      var preview = document.getElementById('foto-preview');
+      var previewImg = document.getElementById('foto-img');
+      var previewNome = document.getElementById('foto-nome');
+      var status = document.getElementById('foto-status');
+
+      document.getElementById('btn-camera').addEventListener('click', function () { inputCamera.click(); });
+      document.getElementById('btn-galeria').addEventListener('click', function () { inputGaleria.click(); });
+
+      function limparFoto() {
+        fotoSelecionada = null;
+        inputCamera.value = '';
+        inputGaleria.value = '';
+        if (previewUrl) URL.revokeObjectURL(previewUrl);
+        previewUrl = null;
+        previewImg.removeAttribute('src');
+        previewNome.textContent = '';
+        preview.classList.remove('on');
+        status.textContent = 'A foto ajuda a passar o valor fechado mais rápido.';
       }
-    });
+
+      function escolherFoto(input) {
+        var arquivo = input.files && input.files[0];
+        if (!arquivo) return;
+        if (arquivo.type && arquivo.type.indexOf('image/') !== 0) {
+          status.textContent = 'Esse arquivo não é uma imagem. Escolha uma foto do móvel.';
+          input.value = '';
+          return;
+        }
+        fotoSelecionada = arquivo;
+        if (previewUrl) URL.revokeObjectURL(previewUrl);
+        previewUrl = URL.createObjectURL(arquivo);
+        previewImg.src = previewUrl;
+        previewNome.textContent = arquivo.name || 'Foto do móvel';
+        preview.classList.add('on');
+        status.textContent = 'Foto adicionada! Agora é só enviar o pedido.';
+      }
+
+      inputCamera.addEventListener('change', function () { escolherFoto(inputCamera); });
+      inputGaleria.addEventListener('change', function () { escolherFoto(inputGaleria); });
+      document.getElementById('btn-remover-foto').addEventListener('click', limparFoto);
+
+      function registrarConversao() {
+        if (typeof gtag === 'function') {
+          gtag('event', 'conversion', { 'send_to': 'AW-18458787243/qFfXCOqbsf8cEKv76uFE' });
+        }
+      }
+
+      document.getElementById('quote-form').addEventListener('submit', function (event) {
+        event.preventDefault();
+        var data = new FormData(event.target);
+        var nome = (data.get('nome') || '').toString().trim();
+        var servico = (data.get('servico') || '').toString().trim();
+        var bairro = (data.get('bairro') || '').toString().trim();
+        var detalhes = (data.get('detalhes') || '').toString().trim();
+        var linhas = ['Olá, vim pelo site da ASD e quero um orçamento.'];
+        if (nome) linhas.push('Meu nome é ' + nome + '.');
+        if (servico) linhas.push('Serviço: ' + servico + '.');
+        if (bairro) linhas.push('Meu bairro é ' + bairro + '.');
+        if (detalhes) linhas.push('Móvel: ' + detalhes + '.');
+
+        function abrirWhatsApp(comFotoAnexar) {
+          var texto = linhas.slice();
+          texto.push(comFotoAnexar
+            ? 'Vou anexar a foto do móvel aqui na conversa.'
+            : 'Vou enviar a foto do móvel aqui na conversa.');
+          var url = 'https://wa.me/5521992284750?text=' + encodeURIComponent(texto.join(' '));
+          if (typeof gtag_report_conversion === 'function') {
+            gtag_report_conversion(url);
+            setTimeout(function () { window.location = url; }, 900);
+          } else {
+            window.location = url;
+          }
+        }
+
+        if (fotoSelecionada && navigator.share && navigator.canShare &&
+            navigator.canShare({ files: [fotoSelecionada] })) {
+          var mensagem = linhas.join(' ') + ' Estou enviando a foto do móvel junto com este pedido.';
+          registrarConversao();
+          navigator.share({
+            title: 'Orçamento ASD Móveis e Serviços',
+            text: mensagem,
+            files: [fotoSelecionada]
+          }).catch(function (erro) {
+            if (erro && erro.name === 'AbortError') return; // usuário cancelou o envio
+            abrirWhatsApp(true);
+          });
+        } else {
+          abrirWhatsApp(!!fotoSelecionada);
+        }
+      });
+    })();
   </script>
 </body>
 </html>
