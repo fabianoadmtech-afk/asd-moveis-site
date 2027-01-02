@@ -43,8 +43,9 @@ function resize(){const d=Math.min(devicePixelRatio||1,2);canvas.width=Math.roun
 addEventListener('resize',resize);resize();
 function message(t){$('msg').textContent=t}
 function updateHud(){$('health').textContent='❤ '+hp;$('ammo').textContent='🔫 '+ammo+'/12';$('score').textContent='💀 '+kills+' | ONDA '+wave}
-function stopGame(){playing=false;cancelAnimationFrame(raf);$('again').style.display='block';$('start').style.display='flex';$('enter').style.display='none';$('start').querySelector('h1').textContent='FIM DE JOGO';$('start').querySelectorAll('p')[0].textContent='Você eliminou '+kills+' zumbis e chegou à onda '+wave+'.';$('start').querySelectorAll('p')[1].textContent='Toque abaixo para tentar novamente.';$('again').style.display='block';$('controls').style.display='none'}
+function stopGame(){playing=false;cancelAnimationFrame(raf);$('again').style.display='none';$('start').style.display='flex';$('enter').style.display='block';$('enter').textContent='JOGAR NOVAMENTE';$('start').querySelector('h1').textContent='FIM DE JOGO';$('start').querySelectorAll('p')[0].textContent='Você eliminou '+kills+' zumbis e chegou à onda '+wave+'.';$('start').querySelectorAll('p')[1].textContent='Toque abaixo para tentar novamente.';$('controls').style.display='none'}
 async function startCamera(){
+ if(stream){$('start').style.display='none';resetGame();return}
  $('enter').disabled=true;$('error').textContent='Solicitando permissão da câmera…';
  try{
   if(!window.isSecureContext)throw new Error('Abra pelo endereço HTTPS.');
