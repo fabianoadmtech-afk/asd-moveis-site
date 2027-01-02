@@ -2,215 +2,92 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Zumbis AR — teste WebXR</title>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#05080d">
+<title>Zumbis AR — câmera</title>
 <style>
-html,body{margin:0;height:100%;overflow:hidden;background:#05080d;color:#fff;font:16px system-ui;user-select:none;overscroll-behavior:none}
-#ui{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:space-between;text-align:center;text-shadow:0 1px 4px #000}
-#ui>div{padding:10px;position:relative;z-index:2}
-button{font:700 16px system-ui;color:#fff;background:#06395cdd;border:2px solid #19b8ff;border-radius:12px;padding:12px;margin:3px}
-button:disabled{opacity:.4}
-#fogo{background:#d6263add;border-radius:50%;width:96px;height:96px}
-#mira{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-15px;border:2px solid #4ff3ff;border-radius:50%}
-#arma{position:absolute;right:0;bottom:90px;width:55%;z-index:1;pointer-events:none}
-#dano{position:absolute;inset:0;background:#c00;opacity:0;pointer-events:none}
-[hidden]{display:none!important}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#05080d;color:white;font:16px system-ui;touch-action:manipulation}
+#camera{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;background:#05080d}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#shade{position:fixed;inset:0;background:linear-gradient(#0008,transparent 22%,transparent 68%,#0009);pointer-events:none}
+#hud{position:fixed;top:max(12px,env(safe-area-inset-top));left:12px;right:12px;display:flex;justify-content:space-between;gap:8px;z-index:3;font-weight:800;text-shadow:0 2px 5px #000}
+.stat{background:#071522c9;border:1px solid #36caff88;border-radius:12px;padding:8px 10px}
+#msg{position:fixed;top:76px;left:12px;right:12px;text-align:center;text-shadow:0 2px 5px #000;z-index:3;font-weight:700}
+#aim{position:fixed;left:50%;top:50%;width:42px;height:42px;transform:translate(-50%,-50%);border:2px solid #68f7ff;border-radius:50%;box-shadow:0 0 12px #00d9ff;pointer-events:none}
+#aim:before,#aim:after{content:"";position:absolute;background:#68f7ff}
+#aim:before{width:2px;height:58px;left:18px;top:-10px}#aim:after{height:2px;width:58px;top:18px;left:-10px}
+#gun{position:fixed;right:-4%;bottom:8%;width:min(58vw,300px);height:auto;filter:drop-shadow(0 5px 8px #000);pointer-events:none}
+#controls{position:fixed;bottom:max(16px,env(safe-area-inset-bottom));left:0;right:0;display:flex;justify-content:center;align-items:end;gap:12px;z-index:4}
+button{border:2px solid #22c7ff;background:#073a5cdd;color:white;border-radius:14px;padding:13px 16px;font-size:16px;font-weight:800}
+#shoot{width:92px;height:92px;border-radius:50%;background:#a51c2ddd;border-color:#ff6a6a;font-size:17px}
+#start{position:fixed;inset:0;z-index:8;background:#05080d;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px;text-align:center;gap:14px}
+#start h1{margin:0;color:#61eaff}#start p{max-width:420px;line-height:1.5;color:#d5e3eb}
+#start button{font-size:19px;padding:16px 28px}
+#again{display:none}
 </style>
 </head>
 <body>
-<div id="ui">
- <div id="dano"></div>
- <div><b id="hud">ZUMBIS AR</b><div id="msg">Toque em Entrar, permita a câmera e aponte para o chão.</div></div>
- <div id="mira" hidden></div>
- <svg id="arma" viewBox="0 0 200 180" hidden><path d="M10 20L50 5L190 90L200 180H120L95 105Z" fill="#0b4f8f"/><path d="M10 20L50 5L150 75L100 80Z" fill="#1787e0"/><path d="M45 28L140 88" stroke="#4ff3ff" stroke-width="8"/><circle id="tiro" cx="20" cy="15" r="22" fill="#9ff" opacity="0"/></svg>
- <div>
-  <button id="entrar">Entrar</button>
-  <div id="mapa" hidden>
-   <div><button data-m="parede">Parede</button><button data-m="porta">Porta</button></div>
-   <div id="comodos"></div>
-   <button id="marcar">MARCAR AQUI</button><button id="desfazer">Desfazer</button><button id="comecar">Começar</button>
-  </div>
-  <div id="jogo" hidden><button id="rec">Recarregar</button><button id="fogo">ATIRAR</button></div>
- </div>
-</div>
+<video id="camera" autoplay muted playsinline></video><canvas id="fx"></canvas><div id="shade"></div>
+<div id="hud"><div class="stat" id="health">❤ 100</div><div class="stat" id="ammo">🔫 12 / 12</div><div class="stat" id="score">💀 0 · Onda 1</div></div>
+<div id="msg">Aponte a câmera para o ambiente e sobreviva.</div><div id="aim"></div>
+<svg id="gun" viewBox="0 0 240 190"><path d="M10 35L76 12L230 95L236 185H132L100 115Z" fill="#092d50" stroke="#38cfff" stroke-width="5"/><path d="M25 35L76 12L190 78L112 88Z" fill="#1476ba"/><path d="M60 48L170 105" stroke="#7aeaff" stroke-width="8"/><path d="M120 112L155 184" stroke="#0a2036" stroke-width="18"/></svg>
+<div id="controls"><button id="reload">RECARREGAR</button><button id="shoot">ATIRAR</button></div>
+<div id="start"><h1>ZUMBIS AR</h1><p>Este modo usa a câmera traseira normal do celular. Os zumbis aparecem sobre a imagem da sua casa, sem mapa 3D nem WebXR.</p><p>Toque para liberar a câmera e começar.</p><button id="enter">ABRIR CÂMERA</button><p id="error" role="status"></p></div>
 <script>
-const $=id=>document.getElementById(id),V=(x,y,z)=>new THREE.Vector3(x,y,z),C=.25;
-const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:"high-performance"});
-renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
-renderer.setSize(innerWidth,innerHeight);
-renderer.setClearColor(0x000000,0);
-renderer.xr.enabled=true;
-document.body.prepend(renderer.domElement);
-renderer.domElement.style.cssText="position:fixed;inset:0;width:100%;height:100%;z-index:0;touch-action:none";
-const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(),ray=new THREE.Raycaster();
-scene.add(new THREE.HemisphereLight(0xffffff,0x333333,1.1));
-const ret=new THREE.Mesh(new THREE.RingGeometry(.08,.11,24).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0x4ff3ff}));
-ret.matrixAutoUpdate=false;ret.visible=false;scene.add(ret);
-let hit=null,mode='parede',first=null,walls=[],doors=[],rooms={},hist=[],occ=[],zs=[],st='mapa',floor=0;
-let me=V(0,0,0),dir=V(0,0,-1),field=null,grid,hp,ammo,kills,wave,queue,next=0,reloadAt=0,last=0,fieldAt=0;
-const say=t=>$('msg').textContent=t;
-function mark(p,color){const m=new THREE.Mesh(new THREE.SphereGeometry(.05),new THREE.MeshBasicMaterial({color}));m.position.copy(p);scene.add(m);return m}
-function line(a,b,color){const l=new THREE.Line(new THREE.BufferGeometry().setFromPoints([a,b]),new THREE.LineBasicMaterial({color}));scene.add(l);return l}
-function setMode(m){mode=m;first=null;say(m==='parede'?'PAREDE: marque o começo e o fim, no pé da parede.':m==='porta'?'PORTA: marque os dois lados do vão, no chão.':'Aponte para o chão no meio de: '+m)}
-document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
-for(const n of ['sala','cozinha','quarto','banheiro','corredor']){const b=document.createElement('button');b.textContent=n;b.onclick=()=>setMode(n);$('comodos').append(b)}
-$('marcar').onclick=()=>{
- if(!hit)return say('Ainda não achei o chão. Mova o celular devagar.');
- const p=hit.clone();floor=p.y;
- if(mode!=='parede'&&mode!=='porta'){
-  const old=rooms[mode];if(old)scene.remove(old.m);
-  const n=mode,m=mark(p,0x44ff66);rooms[n]={p,m};say('✓ '+n+' marcado.');
-  hist.push(()=>{scene.remove(m);delete rooms[n]});return;
- }
- if(!first){first={p,m:mark(p,0xffcc00)};return say('Agora marque o outro lado.')}
- const list=mode==='parede'?walls:doors,s={a:first.p,b:p},m1=first.m,l=line(first.p,p,mode==='parede'?0xffcc00:0x44ff66);
- list.push(s);hist.push(()=>{list.splice(list.indexOf(s),1);scene.remove(l,m1)});first=null;say('✓ '+mode+' marcada.');
-};
-$('desfazer').onclick=()=>{if(first){scene.remove(first.m);first=null}else hist.pop()?.()};
-function cross(p,q,a,b){
- const rx=q.x-p.x,rz=q.z-p.z,sx=b.x-a.x,sz=b.z-a.z,d=rx*sz-rz*sx;if(Math.abs(d)<1e-9)return null;
- const t=((a.x-p.x)*sz-(a.z-p.z)*sx)/d,u=((a.x-p.x)*rz-(a.z-p.z)*rx)/d;
- return t>=0&&t<=1&&u>=0&&u<=1?{x:p.x+t*rx,z:p.z+t*rz}:null;
-}
-function doorOpensWall(point,wall){
- const dx=wall.b.x-wall.a.x,dz=wall.b.z-wall.a.z,len=Math.hypot(dx,dz);
- if(len<0.001)return false;
- const ux=dx/len,uz=dz/len;
- return doors.some(d=>{
-  const cx=(d.a.x+d.b.x)/2,cz=(d.a.z+d.b.z)/2;
-  const along=(cx-wall.a.x)*ux+(cz-wall.a.z)*uz;
-  const side=Math.abs((cx-wall.a.x)*uz-(cz-wall.a.z)*ux);
-  const half=d.a.distanceTo(d.b)/2;
-  const at=(point.x-wall.a.x)*ux+(point.z-wall.a.z)*uz;
-  return side<0.35 && Math.abs(at-along)<Math.max(0.35,half) && along>=0 && along<=len;
- });
-}
-const blocked=(p,q)=>walls.some(w=>{const i=cross(p,q,w.a,w.b);return i&&!doorOpensWall(i,w)});
-function makeGrid(){
- const pts=[me,...walls.flatMap(w=>[w.a,w.b]),...Object.values(rooms).map(r=>r.p)],xs=pts.map(p=>p.x),zz=pts.map(p=>p.z);
- const x=Math.min(...xs)-2,z=Math.min(...zz)-2;
- grid={x,z,w:Math.ceil((Math.max(...xs)+2-x)/C),h:Math.ceil((Math.max(...zz)+2-z)/C),links:[]};
- for(let i=0;i<grid.w*grid.h;i++){
-  const cx=i%grid.w,cz=i/grid.w|0,l=[];
-  for(const [dx,dz] of [[1,0],[-1,0],[0,1],[0,-1]]){const nx=cx+dx,nz=cz+dz;if(nx>=0&&nz>=0&&nx<grid.w&&nz<grid.h&&!blocked(center(i),center(nz*grid.w+nx)))l.push(nz*grid.w+nx)}
-  grid.links.push(l);
- }
-}
-const center=i=>V(grid.x+(i%grid.w+.5)*C,floor,grid.z+((i/grid.w|0)+.5)*C);
-function cell(p){const cl=(v,m)=>Math.max(0,Math.min(m-1,v|0));return cl((p.z-grid.z)/C,grid.h)*grid.w+cl((p.x-grid.x)/C,grid.w)}
-function flood(){
- field=new Array(grid.w*grid.h).fill(Infinity);const q=[cell(me)];field[q[0]]=0;
- for(let k=0;k<q.length;k++)for(const n of grid.links[q[k]])if(field[n]===Infinity){field[n]=field[q[k]]+1;q.push(n)}
-}
-function occluders(){
- occ.forEach(m=>scene.remove(m));occ=[];
- const mat=new THREE.MeshBasicMaterial({colorWrite:false,side:THREE.DoubleSide});
- for(const w of walls){
-  const d=w.b.clone().sub(w.a),len=d.length();d.normalize();let parts=[[0,len]];
-  for(const o of doors){
-   const c=o.a.clone().add(o.b).multiplyScalar(.5).sub(w.a),t=c.dot(d),half=o.a.distanceTo(o.b)/2;
-   if(c.addScaledVector(d,-t).length()<.35)parts=parts.flatMap(([s,e])=>[[s,Math.min(e,t-half)],[Math.max(s,t+half),e]]).filter(([s,e])=>e>s);
-  }
-  for(const [s,e] of parts){
-   const m=new THREE.Mesh(new THREE.PlaneGeometry(e-s,2.6),mat);
-   m.position.copy(w.a).addScaledVector(d,(s+e)/2);m.position.y=floor+1.3;m.rotation.y=Math.atan2(-d.z,d.x);m.renderOrder=-1;scene.add(m);occ.push(m);
-  }
- }
-}
-function zombie(){
- const g=new THREE.Group(),mat=c=>new THREE.MeshLambertMaterial({color:c});
- const add=(geo,c,x,y,z,head)=>{const m=new THREE.Mesh(geo,mat(c));m.position.set(x,y,z);m.userData={g,head};g.add(m);return m};
- const box=(a,b,c)=>new THREE.BoxGeometry(a,b,c);
- add(box(.42,.6,.24),0x4a3b36,0,1.1,0);add(new THREE.SphereGeometry(.16,16,12),0x7d9668,0,1.57,0,true);
- for(const s of [-1,1]){add(box(.14,.8,.16),0x28303c,s*.12,.4,0);add(box(.1,.1,.55),0x7d9668,s*.27,1.3,.3);add(new THREE.SphereGeometry(.03),0xffd21f,s*.06,1.6,.145,true)}
- return g;
-}
-function spawn(){
- const all=Object.entries(rooms).filter(([,r])=>field[cell(r.p)]<Infinity),far=all.filter(([,r])=>field[cell(r.p)]*C>2.5);
- const list=far.length?far:all,[name,r]=list[Math.random()*list.length|0];
- const g=zombie();g.position.copy(r.p);g.userData={hp:2+(wave/3|0),v:.3+wave*.06,room:name};scene.add(g);zs.push(g);
- say('⚠ Zumbis vindo: '+name);navigator.vibrate?.(80);
-}
-function start(){
- zs.forEach(z=>scene.remove(z));zs=[];hp=100;ammo=12;kills=0;wave=0;queue=0;reloadAt=0;
- makeGrid();flood();
- const bad=Object.keys(rooms).filter(n=>field[cell(rooms[n].p)]===Infinity);
- if(!Object.keys(rooms).length)return say('Marque pelo menos um cômodo.');
- if(bad.length)return say('Sem caminho até: '+bad.join(', ')+'. Marque a porta.');
- occluders();st='jogo';ret.visible=false;$('mapa').hidden=true;$('jogo').hidden=$('mira').hidden=false;$('arma').removeAttribute('hidden');
- scene.children.filter(o=>o.isLine||o.geometry?.type==='SphereGeometry').forEach(o=>o.visible=false);
-}
-$('comecar').onclick=start;
-function reload(){if(!reloadAt&&ammo<12){reloadAt=performance.now()+1300;say('Recarregando…')}}
-$('rec').onclick=reload;
-$('fogo').onclick=()=>{
- if(st==='fim'){st='mapa';start();return}
- if(st!=='jogo')return;
- if(reloadAt)return;if(!ammo)return reload();ammo--;
- $('tiro').setAttribute('opacity',1);setTimeout(()=>$('tiro').setAttribute('opacity',0),80);
- ray.set(me,dir);scene.updateMatrixWorld();
- const h=ray.intersectObjects([...occ,...zs],true)[0],g=h?.object.userData.g;
- if(g){g.userData.hp-=h.object.userData.head?3:1;if(g.userData.hp<=0){scene.remove(g);zs.splice(zs.indexOf(g),1);kills++}}
-};
-function update(t,dt){
- if(t>fieldAt){flood();fieldAt=t+400}
- if(!queue&&!zs.length){wave++;queue=2+wave*2;next=t+2500}
- if(queue&&t>next){spawn();queue--;next=t+Math.max(700,3000-wave*300)}
- if(reloadAt&&t>reloadAt){ammo=12;reloadAt=0;say('Pronto!')}
- for(const z of [...zs]){
-  const i=cell(z.position),near=Math.hypot(me.x-z.position.x,me.z-z.position.z);
-  let to=grid.links[i].reduce((b,n)=>field[n]<field[b]?n:b,i),p=center(to);
-  if(near<1.2&&!blocked(z.position,me))p=V(me.x,floor,me.z);
-  const d=p.sub(z.position);d.y=0;
-  if(d.length()>.01){z.rotation.y=Math.atan2(d.x,d.z);z.position.add(d.setLength(Math.min(d.length(),z.userData.v*dt)))}
-  z.rotation.z=Math.sin(t/180+z.id)*.08;
-  if(near<.6&&!blocked(z.position,me)){hp-=20;scene.remove(z);zs.splice(zs.indexOf(z),1);navigator.vibrate?.(300);$('dano').style.opacity=.5;setTimeout(()=>$('dano').style.opacity=0,300)}
- }
- $('hud').textContent=`❤ ${Math.max(hp,0)}  🔫 ${ammo}  💀 ${kills}  Onda ${wave}`;
- if(hp<=0){st='fim';say(`FIM DE JOGO: ${kills} mortos, ${wave} ondas. Toque no botão vermelho para jogar de novo.`)}
-}
-let source=null,session=null;
-addEventListener("resize",()=>renderer.setSize(innerWidth,innerHeight));
-$('entrar').onclick=async()=>{
- if(!window.isSecureContext)return say('Abra este jogo por HTTPS (GitHub Pages), não por um arquivo local.');
- if(!navigator.xr)return say('WebXR não está disponível neste navegador. Atualize o Chrome e confira o Google Play Services para RA.');
+const video=document.querySelector('#camera'),canvas=document.querySelector('#fx'),ctx=canvas.getContext('2d');
+const $=id=>document.getElementById(id);
+let stream=null,playing=false,last=0,spawnAt=0,reloadAt=0,hp=100,ammo=12,kills=0,wave=1,zombies=[],flash=0;
+function resize(){canvas.width=innerWidth*devicePixelRatio;canvas.height=innerHeight*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)}
+addEventListener('resize',resize);resize();
+function message(t){$('msg').textContent=t}
+async function enter(){
+ $('enter').disabled=true;$('error').textContent='Solicitando permissão da câmera…';
  try{
-  const supported=await navigator.xr.isSessionSupported('immersive-ar');
-  if(!supported)return say('Este aparelho/navegador não oferece a sessão WebXR de realidade aumentada.');
-  session=await navigator.xr.requestSession('immersive-ar',{
-   requiredFeatures:['hit-test','dom-overlay'],
-   optionalFeatures:['local-floor','local'],
-   domOverlay:{root:$('ui')}
-  });
-  renderer.xr.setReferenceSpaceType('local-floor');
-  await renderer.xr.setSession(session);
-  const viewer=await session.requestReferenceSpace('viewer');
-  source=await session.requestHitTestSource({space:viewer});
-  session.addEventListener('end',()=>{
-   source=null;session=null;
-   $('mapa').hidden=true;$('jogo').hidden=true;$('entrar').hidden=false;
-   $('mira').hidden=true;$('arma').hidden=true;
-   st='mapa';say('Sessão AR encerrada. Toque em Entrar para iniciar novamente.');
-  });
-  $('entrar').hidden=true;$('mapa').hidden=false;$('mira').hidden=false;
-  setMode('parede');
- }catch(e){
-  say('Não consegui abrir a AR: '+(e?.message||e)+' — confira as permissões da câmera e tente novamente.');
- }
-};
-renderer.setAnimationLoop((t,frame)=>{
- const dt=Math.min(Math.max(t-last,0),40)/1000;last=t;
- if(frame){
-  const space=renderer.xr.getReferenceSpace(),pose=frame.getViewerPose(space);
-  if(pose){const m=pose.views[0].transform.matrix,p=pose.transform.position;me.set(p.x,p.y,p.z);dir.set(-m[8],-m[9],-m[10]).normalize()}
-  if(st==='mapa'&&source){
-   const r=frame.getHitTestResults(source)[0];hit=null;ret.visible=false;
-   if(r){ret.matrix.fromArray(r.getPose(space).transform.matrix);const q=V().setFromMatrixPosition(ret.matrix);if(q.y<me.y-.7){hit=q;ret.visible=true}}
-  }else if(st==='jogo'&&pose)update(performance.now(),dt);
- }
- renderer.render(scene,camera);
-});
+  if(!navigator.mediaDevices?.getUserMedia)throw new Error('Este navegador não liberou acesso à câmera. Abra pelo Chrome usando HTTPS.');
+  stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}}});
+  video.srcObject=stream;await video.play();$('start').style.display='none';playing=true;message('Câmera ligada! Zumbis se aproximando…');spawnAt=performance.now()+1200;requestAnimationFrame(loop);
+ }catch(e){$('error').textContent='Não consegui abrir a câmera: '+(e.message||e)+'. Confira a permissão de câmera do Chrome.';$('enter').disabled=false}
+}
+$('enter').onclick=enter;
+function spawn(){
+ const w=innerWidth,h=innerHeight,side=Math.random();
+ let x,y;if(side<.25){x=30+Math.random()*(w-60);y=100}else if(side<.5){x=30+Math.random()*(w-60);y=h-190}else if(side<.75){x=20;y=150+Math.random()*(h-330)}else{x=w-20;y=150+Math.random()*(h-330)}
+ zombies.push({x,y,size:42+Math.random()*22,hp:2+Math.floor(wave/3),speed:18+wave*3,phase:Math.random()*6});
+}
+function drawZombie(z,t){
+ const s=z.size,dx=innerWidth/2-z.x,dy=innerHeight/2-z.y,ang=Math.atan2(dy,dx);
+ ctx.save();ctx.translate(z.x,z.y);ctx.rotate(ang+Math.PI/2);ctx.scale(s/55,s/55);
+ ctx.shadowColor='#000';ctx.shadowBlur=8;
+ ctx.fillStyle='#293b35';ctx.fillRect(-17,-4,34,43);
+ ctx.fillStyle='#728b62';ctx.beginPath();ctx.arc(0,-19,16,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle='#e5d8b4';ctx.fillRect(-12,-23,8,5);ctx.fillRect(5,-23,8,5);
+ ctx.fillStyle='#ff352d';ctx.fillRect(-10,-22,4,4);ctx.fillRect(7,-22,4,4);
+ ctx.fillStyle='#4a302b';ctx.fillRect(-15,37,12,23);ctx.fillRect(4,37,12,23);
+ ctx.fillStyle='#728b62';ctx.fillRect(-28,0,11,32);ctx.fillRect(17,0,11,32);
+ ctx.restore();
+}
+function loop(t){
+ if(!playing)return;const dt=Math.min((t-last)/1000,.05)||0;last=t;
+ if(t>spawnAt&&zombies.length<Math.min(3+wave,10)){spawn();spawnAt=t+Math.max(700,2400-wave*120)}
+ for(const z of zombies){const dx=innerWidth/2-z.x,dy=innerHeight/2-z.y,d=Math.hypot(dx,dy)||1;z.x+=dx/d*z.speed*dt;z.y+=dy/d*z.speed*dt;z.phase+=dt;z.size+=dt*1.8;if(d<42){hp-=18;z.x=-999;flash=1}}
+ zombies=zombies.filter(z=>z.x>-500);
+ if(hp<=0){hp=0;playing=false;message('FIM DE JOGO — toque em jogar novamente.');$('again').style.display='block'}
+ ctx.clearRect(0,0,innerWidth,innerHeight);for(const z of zombies)drawZombie(z,t);
+ if(flash>0){ctx.fillStyle='rgba(220,0,0,'+(flash*.25)+')';ctx.fillRect(0,0,innerWidth,innerHeight);flash=Math.max(0,flash-dt*3)}
+ $('health').textContent='❤ '+hp;$('ammo').textContent='🔫 '+ammo+' / 12';$('score').textContent='💀 '+kills+' · Onda '+wave;
+ if(kills>=wave*5){wave++;message('ONDA '+wave+' — eles estão vindo mais rápido!')}
+ requestAnimationFrame(loop);
+}
+function shoot(){
+ if(!playing)return;if(reloadAt)return;if(ammo<=0){message('Sem munição! Recarregue.');return}
+ ammo--;let best=-1,bestD=110;
+ for(let i=0;i<zombies.length;i++){const d=Math.hypot(zombies[i].x-innerWidth/2,zombies[i].y-innerHeight/2);if(d<bestD){bestD=d;best=i}}
+ if(best>=0){zombies[best].hp--;if(zombies[best].hp<=0){zombies.splice(best,1);kills++;message('Zumbi eliminado!')}else message('Acertou! Continue atirando.')}
+ else message('Errou! Ajuste a mira.');
+}
+$('shoot').onclick=shoot;
+$('reload').onclick=()=>{if(!playing||reloadAt||ammo===12)return;reloadAt=performance.now()+1100;message('Recarregando…');setTimeout(()=>{ammo=12;reloadAt=0;message('Carregador cheio!')},1100)};
+$('again').onclick=()=>{hp=100;ammo=12;kills=0;wave=1;zombies=[];playing=true;$('again').style.display='none';message('Nova partida!');last=performance.now();spawnAt=last+900;requestAnimationFrame(loop)};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&stream)stream.getTracks().forEach(t=>t.enabled=false);else if(stream)stream.getTracks().forEach(t=>t.enabled=true)});
 </script>
-</body>
-</html>
+</body></html>
