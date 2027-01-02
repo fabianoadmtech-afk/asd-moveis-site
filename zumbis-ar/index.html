@@ -4,90 +4,117 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#05080d">
-<title>Zumbis AR — câmera</title>
+<title>Zumbis AR | ASD</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#05080d;color:white;font:16px system-ui;touch-action:manipulation}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#05080d;color:#fff;font:16px system-ui;touch-action:manipulation}
 #camera{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;background:#05080d}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
-#shade{position:fixed;inset:0;background:linear-gradient(#0008,transparent 22%,transparent 68%,#0009);pointer-events:none}
-#hud{position:fixed;top:max(12px,env(safe-area-inset-top));left:12px;right:12px;display:flex;justify-content:space-between;gap:8px;z-index:3;font-weight:800;text-shadow:0 2px 5px #000}
-.stat{background:#071522c9;border:1px solid #36caff88;border-radius:12px;padding:8px 10px}
-#msg{position:fixed;top:76px;left:12px;right:12px;text-align:center;text-shadow:0 2px 5px #000;z-index:3;font-weight:700}
-#aim{position:fixed;left:50%;top:50%;width:42px;height:42px;transform:translate(-50%,-50%);border:2px solid #68f7ff;border-radius:50%;box-shadow:0 0 12px #00d9ff;pointer-events:none}
+#shade{position:fixed;inset:0;background:linear-gradient(#0009,transparent 25%,transparent 68%,#000b);pointer-events:none}
+#hud{position:fixed;top:max(10px,env(safe-area-inset-top));left:9px;right:9px;display:flex;justify-content:space-between;gap:6px;z-index:3;font-weight:800;text-shadow:0 2px 5px #000}
+.stat{background:#071522d9;border:1px solid #36caff99;border-radius:12px;padding:8px 9px;font-size:14px}
+#msg{position:fixed;top:68px;left:12px;right:12px;text-align:center;text-shadow:0 2px 5px #000;z-index:3;font-weight:750;pointer-events:none}
+#aim{position:fixed;left:50%;top:49%;width:40px;height:40px;transform:translate(-50%,-50%);border:2px solid #68f7ff;border-radius:50%;box-shadow:0 0 12px #00d9ff;pointer-events:none}
 #aim:before,#aim:after{content:"";position:absolute;background:#68f7ff}
-#aim:before{width:2px;height:58px;left:18px;top:-10px}#aim:after{height:2px;width:58px;top:18px;left:-10px}
-#gun{position:fixed;right:-4%;bottom:8%;width:min(58vw,300px);height:auto;filter:drop-shadow(0 5px 8px #000);pointer-events:none}
-#controls{position:fixed;bottom:max(16px,env(safe-area-inset-bottom));left:0;right:0;display:flex;justify-content:center;align-items:end;gap:12px;z-index:4}
-button{border:2px solid #22c7ff;background:#073a5cdd;color:white;border-radius:14px;padding:13px 16px;font-size:16px;font-weight:800}
-#shoot{width:92px;height:92px;border-radius:50%;background:#a51c2ddd;border-color:#ff6a6a;font-size:17px}
-#start{position:fixed;inset:0;z-index:8;background:#05080d;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px;text-align:center;gap:14px}
-#start h1{margin:0;color:#61eaff}#start p{max-width:420px;line-height:1.5;color:#d5e3eb}
-#start button{font-size:19px;padding:16px 28px}
+#aim:before{width:2px;height:58px;left:17px;top:-10px}#aim:after{height:2px;width:58px;top:17px;left:-10px}
+#gun{position:fixed;right:-4%;bottom:10%;width:min(55vw,280px);height:auto;filter:drop-shadow(0 5px 8px #000);pointer-events:none}
+#controls{position:fixed;bottom:max(14px,env(safe-area-inset-bottom));left:0;right:0;display:flex;justify-content:center;align-items:end;gap:12px;z-index:4}
+button{border:2px solid #22c7ff;background:#073a5cE8;color:#fff;border-radius:14px;padding:13px 15px;font-size:15px;font-weight:850}
+button:disabled{opacity:.45}
+#shoot{width:90px;height:90px;border-radius:50%;background:#a51c2dee;border-color:#ff7777;font-size:17px}
+#start{position:fixed;inset:0;z-index:8;background:#05080df2;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:26px;text-align:center;gap:13px}
+#start h1{margin:0;color:#61eaff;letter-spacing:2px}#start p{max-width:430px;line-height:1.5;color:#d5e3eb;margin:3px}
+#start button{font-size:18px;padding:16px 26px}
 #again{display:none}
+.small{font-size:12px;color:#aebdca}
 </style>
 </head>
 <body>
 <video id="camera" autoplay muted playsinline></video><canvas id="fx"></canvas><div id="shade"></div>
-<div id="hud"><div class="stat" id="health">❤ 100</div><div class="stat" id="ammo">🔫 12 / 12</div><div class="stat" id="score">💀 0 · Onda 1</div></div>
-<div id="msg">Aponte a câmera para o ambiente e sobreviva.</div><div id="aim"></div>
-<svg id="gun" viewBox="0 0 240 190"><path d="M10 35L76 12L230 95L236 185H132L100 115Z" fill="#092d50" stroke="#38cfff" stroke-width="5"/><path d="M25 35L76 12L190 78L112 88Z" fill="#1476ba"/><path d="M60 48L170 105" stroke="#7aeaff" stroke-width="8"/><path d="M120 112L155 184" stroke="#0a2036" stroke-width="18"/></svg>
+<div id="hud"><div class="stat" id="health">❤ 100</div><div class="stat" id="ammo">🔫 12/12</div><div class="stat" id="score">💀 0 | ONDA 1</div></div>
+<div id="msg">Proteja sua casa. Não deixe os zumbis chegarem!</div><div id="aim"></div>
+<svg id="gun" viewBox="0 0 240 190" aria-hidden="true"><path d="M10 35L76 12L230 95L236 185H132L100 115Z" fill="#092d50" stroke="#38cfff" stroke-width="5"/><path d="M25 35L76 12L190 78L112 88Z" fill="#1476ba"/><path d="M60 48L170 105" stroke="#7aeaff" stroke-width="8"/><path d="M120 112L155 184" stroke="#0a2036" stroke-width="18"/></svg>
 <div id="controls"><button id="reload">RECARREGAR</button><button id="shoot">ATIRAR</button><button id="again">JOGAR NOVAMENTE</button></div>
-<div id="start"><h1>ZUMBIS AR</h1><p>Este modo usa a câmera traseira normal do celular. Os zumbis aparecem sobre a imagem da sua casa, sem mapa 3D nem WebXR.</p><p>Toque para liberar a câmera e começar.</p><button id="enter">ABRIR CÂMERA</button><p id="error" role="status"></p></div>
+<div id="start"><h1>ZUMBIS AR</h1><p>Modo câmera: a imagem da sua casa é o cenário. Mire nos zumbis que aparecem na tela e toque em ATIRAR.</p><p>Use em um local seguro, sem andar enquanto olha para a tela.</p><button id="enter">ABRIR CÂMERA</button><p class="small" id="error">A câmera só funciona em conexão HTTPS e após sua autorização.</p></div>
 <script>
 const video=document.querySelector('#camera'),canvas=document.querySelector('#fx'),ctx=canvas.getContext('2d');
 const $=id=>document.getElementById(id);
-let stream=null,playing=false,last=0,spawnAt=0,reloadAt=0,hp=100,ammo=12,kills=0,wave=1,zombies=[],flash=0;
-function resize(){canvas.width=innerWidth*devicePixelRatio;canvas.height=innerHeight*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)}
+let stream=null,playing=false,last=0,spawnAt=0,reloadUntil=0,hp=100,ammo=12,kills=0,wave=1,nextWaveAt=5,zombies=[],flash=0,raf=0;
+function resize(){const d=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(innerWidth*d);canvas.height=Math.round(innerHeight*d);ctx.setTransform(d,0,0,d,0,0)}
 addEventListener('resize',resize);resize();
 function message(t){$('msg').textContent=t}
-async function enter(){
+function updateHud(){$('health').textContent='❤ '+hp;$('ammo').textContent='🔫 '+ammo+'/12';$('score').textContent='💀 '+kills+' | ONDA '+wave}
+function stopGame(){playing=false;cancelAnimationFrame(raf);$('again').style.display='block';$('start').style.display='flex';$('enter').style.display='none';$('start').querySelector('h1').textContent='FIM DE JOGO';$('start').querySelectorAll('p')[0].textContent='Você eliminou '+kills+' zumbis e chegou à onda '+wave+'.';$('start').querySelectorAll('p')[1].textContent='Toque abaixo para tentar novamente.';$('again').style.display='block';$('controls').style.display='none'}
+async function startCamera(){
  $('enter').disabled=true;$('error').textContent='Solicitando permissão da câmera…';
  try{
-  if(!navigator.mediaDevices?.getUserMedia)throw new Error('Este navegador não liberou acesso à câmera. Abra pelo Chrome usando HTTPS.');
+  if(!window.isSecureContext)throw new Error('Abra pelo endereço HTTPS.');
+  if(!navigator.mediaDevices?.getUserMedia)throw new Error('Seu navegador não oferece acesso à câmera. Atualize o Chrome.');
   stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}}});
-  video.srcObject=stream;await video.play();$('start').style.display='none';playing=true;message('Câmera ligada! Zumbis se aproximando…');spawnAt=performance.now()+1200;requestAnimationFrame(loop);
- }catch(e){$('error').textContent='Não consegui abrir a câmera: '+(e.message||e)+'. Confira a permissão de câmera do Chrome.';$('enter').disabled=false}
+  video.srcObject=stream;await video.play();
+  $('start').style.display='none';$('controls').style.display='flex';
+  resetGame();
+ }catch(e){$('error').textContent='Não consegui abrir a câmera: '+(e.message||e)+'. Confira a permissão do Chrome.';$('enter').disabled=false}
 }
-$('enter').onclick=enter;
+function resetGame(){
+ hp=100;ammo=12;kills=0;wave=1;nextWaveAt=5;zombies=[];flash=0;reloadUntil=0;playing=true;last=performance.now();spawnAt=last+1000;
+ $('start').style.display='none';$('controls').style.display='flex';$('again').style.display='none';message('Onda 1 — os zumbis estão chegando!');updateHud();raf=requestAnimationFrame(loop)
+}
+$('enter').onclick=startCamera;
+$('again').onclick=()=>{ $('start').style.display='none';resetGame() };
 function spawn(){
- const w=innerWidth,h=innerHeight,side=Math.random();
- let x,y;if(side<.25){x=30+Math.random()*(w-60);y=100}else if(side<.5){x=30+Math.random()*(w-60);y=h-190}else if(side<.75){x=20;y=150+Math.random()*(h-330)}else{x=w-20;y=150+Math.random()*(h-330)}
- zombies.push({x,y,size:42+Math.random()*22,hp:2+Math.floor(wave/3),speed:18+wave*3,phase:Math.random()*6});
+ const w=innerWidth,h=innerHeight,edge=Math.random(),pad=35;
+ let x,y;
+ if(edge<.25){x=pad+Math.random()*(w-2*pad);y=100}
+ else if(edge<.5){x=pad+Math.random()*(w-2*pad);y=h-180}
+ else if(edge<.75){x=18;y=150+Math.random()*Math.max(80,h-350)}
+ else{x=w-18;y=150+Math.random()*Math.max(80,h-350)}
+ zombies.push({x,y,size:38+Math.random()*12,hp:2+Math.floor((wave-1)/2),speed:17+wave*2.4,phase:Math.random()*6})
 }
-function drawZombie(z,t){
- const s=z.size,dx=innerWidth/2-z.x,dy=innerHeight/2-z.y,ang=Math.atan2(dy,dx);
- ctx.save();ctx.translate(z.x,z.y);ctx.rotate(ang+Math.PI/2);ctx.scale(s/55,s/55);
+function drawZombie(z){
+ const s=z.size;
+ ctx.save();ctx.translate(z.x,z.y);ctx.scale(s/55,s/55);
  ctx.shadowColor='#000';ctx.shadowBlur=8;
- ctx.fillStyle='#293b35';ctx.fillRect(-17,-4,34,43);
- ctx.fillStyle='#728b62';ctx.beginPath();ctx.arc(0,-19,16,0,Math.PI*2);ctx.fill();
- ctx.fillStyle='#e5d8b4';ctx.fillRect(-12,-23,8,5);ctx.fillRect(5,-23,8,5);
- ctx.fillStyle='#ff352d';ctx.fillRect(-10,-22,4,4);ctx.fillRect(7,-22,4,4);
+ ctx.fillStyle='#34483b';ctx.fillRect(-17,-4,34,43);
+ ctx.fillStyle='#80996c';ctx.beginPath();ctx.arc(0,-19,16,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle='#ff3a30';ctx.fillRect(-10,-22,5,5);ctx.fillRect(6,-22,5,5);
  ctx.fillStyle='#4a302b';ctx.fillRect(-15,37,12,23);ctx.fillRect(4,37,12,23);
- ctx.fillStyle='#728b62';ctx.fillRect(-28,0,11,32);ctx.fillRect(17,0,11,32);
+ ctx.fillStyle='#80996c';ctx.fillRect(-28,0,11,32);ctx.fillRect(17,0,11,32);
+ ctx.fillStyle='#b7c7ad';ctx.fillRect(-7,-9,14,3);
  ctx.restore();
 }
 function loop(t){
- if(!playing)return;const dt=Math.min((t-last)/1000,.05)||0;last=t;
- if(t>spawnAt&&zombies.length<Math.min(3+wave,10)){spawn();spawnAt=t+Math.max(700,2400-wave*120)}
- for(const z of zombies){const dx=innerWidth/2-z.x,dy=innerHeight/2-z.y,d=Math.hypot(dx,dy)||1;z.x+=dx/d*z.speed*dt;z.y+=dy/d*z.speed*dt;z.phase+=dt;z.size+=dt*1.8;if(d<42){hp-=18;z.x=-999;flash=1}}
+ if(!playing)return;
+ const dt=Math.min(Math.max((t-last)/1000,0),.05);last=t;
+ if(t>=spawnAt&&zombies.length<Math.min(3+wave,9)){spawn();spawnAt=t+Math.max(650,2200-wave*100)}
+ for(const z of zombies){
+  const dx=innerWidth/2-z.x,dy=innerHeight*.49-z.y,d=Math.hypot(dx,dy)||1;
+  z.x+=dx/d*z.speed*dt;z.y+=dy/d*z.speed*dt;z.size+=dt*1.2;
+  if(d<43){hp=Math.max(0,hp-16);z.x=-1000;flash=1}
+ }
  zombies=zombies.filter(z=>z.x>-500);
- if(hp<=0){hp=0;playing=false;message('FIM DE JOGO — toque em jogar novamente.');$('again').style.display='block'}
- ctx.clearRect(0,0,innerWidth,innerHeight);for(const z of zombies)drawZombie(z,t);
- if(flash>0){ctx.fillStyle='rgba(220,0,0,'+(flash*.25)+')';ctx.fillRect(0,0,innerWidth,innerHeight);flash=Math.max(0,flash-dt*3)}
- $('health').textContent='❤ '+hp;$('ammo').textContent='🔫 '+ammo+' / 12';$('score').textContent='💀 '+kills+' · Onda '+wave;
- if(kills>=wave*5){wave++;message('ONDA '+wave+' — eles estão vindo mais rápido!')}
- requestAnimationFrame(loop);
+ if(kills>=nextWaveAt){wave++;nextWaveAt+=5+wave*2;message('ONDA '+wave+' — cuidado, estão mais rápidos!')}
+ ctx.clearRect(0,0,innerWidth,innerHeight);for(const z of zombies)drawZombie(z);
+ if(flash>0){ctx.fillStyle='rgba(210,0,0,'+(flash*.22)+')';ctx.fillRect(0,0,innerWidth,innerHeight);flash=Math.max(0,flash-dt*3)}
+ updateHud();
+ if(hp<=0){stopGame();return}
+ raf=requestAnimationFrame(loop)
 }
 function shoot(){
- if(!playing)return;if(reloadAt)return;if(ammo<=0){message('Sem munição! Recarregue.');return}
- ammo--;let best=-1,bestD=110;
- for(let i=0;i<zombies.length;i++){const d=Math.hypot(zombies[i].x-innerWidth/2,zombies[i].y-innerHeight/2);if(d<bestD){bestD=d;best=i}}
- if(best>=0){zombies[best].hp--;if(zombies[best].hp<=0){zombies.splice(best,1);kills++;message('Zumbi eliminado!')}else message('Acertou! Continue atirando.')}
- else message('Errou! Ajuste a mira.');
+ if(!playing||performance.now()<reloadUntil)return;
+ if(ammo<=0){message('Sem munição. Toque em RECARREGAR.');return}
+ ammo--;
+ let best=-1,bestD=105;
+ for(let i=0;i<zombies.length;i++){const d=Math.hypot(zombies[i].x-innerWidth/2,zombies[i].y-innerHeight*.49);if(d<bestD){bestD=d;best=i}}
+ if(best>=0){zombies[best].hp--;if(zombies[best].hp<=0){zombies.splice(best,1);kills++;message('Zumbi eliminado!')}else message('Acertou! Mais um disparo!')}
+ else message('Errou! Centralize a mira no zumbi.');
+ updateHud()
 }
-$('shoot').onclick=shoot;
-$('reload').onclick=()=>{if(!playing||reloadAt||ammo===12)return;reloadAt=performance.now()+1100;message('Recarregando…');setTimeout(()=>{ammo=12;reloadAt=0;message('Carregador cheio!')},1100)};
-$('again').onclick=()=>{hp=100;ammo=12;kills=0;wave=1;zombies=[];playing=true;$('again').style.display='none';message('Nova partida!');last=performance.now();spawnAt=last+900;requestAnimationFrame(loop)};
+$('shoot').addEventListener('click',shoot);
+$('reload').addEventListener('click',()=>{
+ if(!playing||ammo===12||performance.now()<reloadUntil)return;
+ reloadUntil=performance.now()+1100;message('Recarregando…');
+ setTimeout(()=>{if(playing){ammo=12;updateHud();message('Carregador cheio!')}reloadUntil=0},1100)
+});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&stream)stream.getTracks().forEach(t=>t.enabled=false);else if(stream)stream.getTracks().forEach(t=>t.enabled=true)});
 </script>
 </body></html>
