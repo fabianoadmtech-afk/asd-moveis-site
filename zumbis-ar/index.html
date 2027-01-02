@@ -31,7 +31,7 @@ button{border:2px solid #22c7ff;background:#073a5cdd;color:white;border-radius:1
 <div id="hud"><div class="stat" id="health">❤ 100</div><div class="stat" id="ammo">🔫 12 / 12</div><div class="stat" id="score">💀 0 · Onda 1</div></div>
 <div id="msg">Aponte a câmera para o ambiente e sobreviva.</div><div id="aim"></div>
 <svg id="gun" viewBox="0 0 240 190"><path d="M10 35L76 12L230 95L236 185H132L100 115Z" fill="#092d50" stroke="#38cfff" stroke-width="5"/><path d="M25 35L76 12L190 78L112 88Z" fill="#1476ba"/><path d="M60 48L170 105" stroke="#7aeaff" stroke-width="8"/><path d="M120 112L155 184" stroke="#0a2036" stroke-width="18"/></svg>
-<div id="controls"><button id="reload">RECARREGAR</button><button id="shoot">ATIRAR</button></div>
+<div id="controls"><button id="reload">RECARREGAR</button><button id="shoot">ATIRAR</button><button id="again">JOGAR NOVAMENTE</button></div>
 <div id="start"><h1>ZUMBIS AR</h1><p>Este modo usa a câmera traseira normal do celular. Os zumbis aparecem sobre a imagem da sua casa, sem mapa 3D nem WebXR.</p><p>Toque para liberar a câmera e começar.</p><button id="enter">ABRIR CÂMERA</button><p id="error" role="status"></p></div>
 <script>
 const video=document.querySelector('#camera'),canvas=document.querySelector('#fx'),ctx=canvas.getContext('2d');
